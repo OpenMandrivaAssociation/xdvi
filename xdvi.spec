@@ -14,6 +14,11 @@ BuildRoot: %{_tmppath}/%{name}-buildroot
 Conflicts: tetex-xdvi
 Requires: tetex
 Requires: ghostscript
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires: ghostscript
 
 BuildRequires: X11-devel
