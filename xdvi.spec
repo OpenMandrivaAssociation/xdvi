@@ -17,9 +17,13 @@ Requires: ghostscript
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	make
-BuildRequires: ghostscript
-
-BuildRequires: X11-devel
+BuildRequires:	ghostscript
+BuildRequires:	pkgconfig(x11)
+BuildRequires:	pkgconfig(xext)
+BuildRequires:	pkgconfig(xt)
+BuildRequires:	pkgconfig(xmu)
+BuildRequires:	pkgconfig(xaw7)
+BuildRequires:	pkgconfig(xpm)
 
 %description
 Xdvi allows you to preview the TeX text formatting system's output .dvi
@@ -29,10 +33,14 @@ This xdvi does not come from TeTex distribution.
 
 %prep
 %setup -q
+# rpm extracts debug info after install. The install rule strips first.
+sed -i '/strip xdvi/d' Makefile.in
 
 %build
-export CFLAGS="%{optflags} -std=gnu17"
-export CXXFLAGS="%{optflags} -std=gnu17"
+# The shipped configure script tests the compiler with an implicit-int main().
+# Event callbacks are declared without prototypes and passed as home_proc.
+export CFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
+export CXXFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
 %configure \
     --enable-ps-gs=/usr/bin/gs \
     --with-default-texmf-path=/var/lib/texmf/ \
