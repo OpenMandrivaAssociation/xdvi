@@ -12,7 +12,7 @@ Source0: ftp://dante.ctan.org/pub/tex/dviware/xdvi/%{name}-%{version}.tar.gz
 Source1: icons-%{name}.tar.bz2
 BuildRoot: %{_tmppath}/%{name}-buildroot
 Conflicts: tetex-xdvi
-Requires: tetex
+Requires: texlive
 Requires: ghostscript
 BuildRequires:	autoconf
 BuildRequires:	automake
