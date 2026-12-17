@@ -16,8 +16,6 @@ Requires: tetex
 Requires: ghostscript
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires: ghostscript
 
@@ -33,6 +31,8 @@ This xdvi does not come from TeTex distribution.
 %setup -q
 
 %build
+export CFLAGS="%{optflags} -std=gnu17"
+export CXXFLAGS="%{optflags} -std=gnu17"
 %configure \
     --enable-ps-gs=/usr/bin/gs \
     --with-default-texmf-path=/var/lib/texmf/ \
@@ -145,7 +145,7 @@ rm -rf %{buildroot}
 - fix menu
 - Import xdvi
 
-* Thu Sep 29 2005 Nicolas Lécureuil <neoclust@mandriva.org> 22.84-3mdk
+* Thu Sep 29 2005 Nicolas LÃ©cureuil <neoclust@mandriva.org> 22.84-3mdk
 - Fix BuildRequires
 
 * Sat Apr 30 2005 Rafael Garcia-Suarez <rgarciasuarez@mandriva.com> 22.84-2mdk
